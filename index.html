@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Permissions-Policy" content="microphone=(self), camera=(self)">
+    
+    <title>Englisholic - 김하린 내신특강 화상 수업</title>
+    
+    <meta property="og:title" content="Englisholic - 김하린 내신특강 화상 수업">
+    <meta property="og:description" content="김하린 선생님과의 1:1 맞춤 내신특강 화상 수업">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://englisholicvella.mycafe24.com/harin-official-video/harin.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Uniform Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+    <style>
+        :root {
+            --bg-warm: #dfd2bc;
+            --text-white: #ffffff;
+            --text-soft: rgba(255, 255, 255, 0.82);
+            --glass-bg: linear-gradient(135deg, rgba(68, 72, 78, 0.56), rgba(50, 54, 60, 0.62));
+            --glass-border: 1px solid rgba(255, 255, 255, 0.16);
+            --glass-shadow: 0 18px 40px rgba(24, 20, 14, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            --inner-glass: rgba(255, 255, 255, 0.14);
+            --inner-border: rgba(255, 255, 255, 0.18);
+            --btn-olive: #326a5e;
+            --btn-olive-hover: #3b7a6c;
+            --btn-disabled: rgba(135, 142, 150, 0.62);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background-color: var(--bg-warm);
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        input, button {
+            font-family: inherit;
+        }
+
+        .video-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 72%;
+            height: 100vh;
+            z-index: 1;
+            background-image: url('./harin.png');
+            background-size: cover;
+            background-position: center 20%;
+        }
+
+        .instructor-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .video-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 48%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(223, 210, 188, 0) 0%, rgba(223, 210, 188, 0.68) 56%, var(--bg-warm) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .status-bar {
+            position: fixed;
+            top: 22px;
+            right: 26px;
+            z-index: 100;
+            background: rgba(68, 72, 78, 0.52);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            box-shadow: 0 4px 14px rgba(24, 20, 14, 0.12);
+            line-height: 1.2;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 376px;
+            margin-right: 6.5%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(115%);
+            -webkit-backdrop-filter: blur(24px) saturate(115%);
+            border: var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .teacher-header {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+        }
+
+        .logo-crop {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .logo-white {
+            height: 49px;
+            width: auto;
+            max-width: none;
+            margin-left: -3.5px;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        .title {
+            font-size: 19.5px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: var(--text-white);
+            line-height: 1.2;
+        }
+
+        .bottom-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: var(--btn-olive);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(18, 36, 32, 0.2);
+            transition: background-color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background-color: var(--btn-olive-hover);
+            transform: translateY(-1px);
+        }
+
+        .action-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .action-btn:disabled {
+            background-color: var(--btn-disabled);
+            color: rgba(255, 255, 255, 0.88);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .info-box {
+            width: 100%;
+            background: var(--inner-glass);
+            border: 1px solid var(--inner-border);
+            border-radius: 12px;
+            padding: 13px 12px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: -0.25px;
+            color: var(--text-white);
+            line-height: 1.5;
+            word-break: keep-all;
+        }
+
+        .single-line-box {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 13px;
+            letter-spacing: -0.35px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                align-items: flex-end;
+                padding: 72px 16px max(24px, calc(16px + env(safe-area-inset-bottom))) 16px;
+            }
+            .video-section {
+                width: 100%;
+                height: 100vh;
+                height: 100dvh;
+            }
+            .video-section::after {
+                width: 100%;
+                height: 45%;
+                top: auto;
+                bottom: 0;
+                background: linear-gradient(to top, rgba(28, 25, 21, 0.5) 10%, transparent 100%);
+            }
+            .status-bar {
+                top: 16px;
+                right: 16px;
+                padding: 7px 14px;
+                font-size: 12px;
+            }
+            .main-container {
+                width: 100%;
+                max-width: 370px;
+                margin-right: 0;
+                padding: 22px 20px;
+            }
+            .single-line-box {
+                font-size: 12.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="ring-chime" src="../chime.mp3" loop preload="auto" playsinline style="display: none;"></audio>
+
+    <div id="status-pill" class="status-bar">수업 로딩중</div>
+
+    <section class="video-section">
+        <video id="teacher-avatar" class="instructor-video" autoplay loop muted playsinline poster="./harin.png"></video>
+    </section>
+
+    <main id="main-container" class="main-container">
+        <div class="teacher-header">
+            <div class="logo-crop">
+                <img src="./logo.png" alt="Englisholic" class="logo-white">
+            </div>
+            <h1 class="title" id="teacher-title">Teacher Harin</h1>
+        </div>
+
+        <div class="bottom-group" id="ui-container">
+
+            <div id="loading-state" class="info-box">수업 정보를 불러오는 중...</div>
+
+            <div id="ready-state" class="bottom-group hidden">
+                <div id="ready-msg" class="info-box single-line-box">카메라와 마이크를 준비해주세요.</div>
+                <button id="action-btn" class="action-btn" onclick="handleMainAction()">
+                    <span id="btn-text-content">화상 수업 입장하기</span>
+                </button>
+            </div>
+
+            <div id="error-state" class="bottom-group hidden">
+                <div id="error-msg-text" class="info-box"></div>
+                <button id="error-action-btn" class="action-btn" onclick="this.disabled=true; window.location.href=(completedReportUrl || FEEDBACK_URL);">
+                    <span id="error-btn-text">홈페이지로 이동하기</span>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const API_URL = "./official_api.php";
+        const FEEDBACK_URL = "https://www.englisholic.com";
+        const ringChime = document.getElementById('ring-chime');
+
+        let isUserAllowed = false;
+        let completedReportUrl = "";
+        let sessionData = { studentName: "Student", teacher: "Harin", coachingNotes: "", token: "", phone: "", classDurationMins: 10, elapsedSec: 0, adminRole: "" };
+
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+
+        function startConnectingChime() {
+            if (!ringChime) return;
+            try {
+                ringChime.currentTime = 0;
+                ringChime.volume = 0.4;
+                ringChime.loop = true;
+                ringChime.play().catch(() => {});
+            } catch (e) {}
+        }
+
+        function stopConnectingChime() {
+            if (!ringChime) return;
+            try {
+                ringChime.pause();
+                ringChime.currentTime = 0;
+            } catch (e) {}
+        }
+
+        function getSavedMemory(tok) {
+            if (!tok) return "";
+            try {
+                const list = JSON.parse(localStorage.getItem("englisholic_official_mem_" + tok) || "[]");
+                if (!Array.isArray(list) || list.length === 0) return "";
+                return list.map(t => `${t.speaker}: ${t.text}`).join("\n").slice(-2000);
+            } catch (e) { return ""; }
+        }
+
+        function getSavedElapsed(tok) {
+            if (!tok) return 0;
+            try {
+                const v = parseInt(localStorage.getItem("englisholic_official_elapsed_" + tok) || "0", 10);
+                return (!isNaN(v) && v > 0) ? v : 0;
+            } catch (e) { return 0; }
+        }
+
+        function getUrlToken() {
+            const params = new URLSearchParams(window.location.search);
+            const rawToken = params.get("token") || "";
+            return rawToken.includes("token=") ? rawToken.split("token=")[1].split("&")[0].trim() : rawToken.trim();
+        }
+
+        function switchState(stateId) {
+            ['loading-state', 'ready-state', 'error-state'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(stateId).classList.remove('hidden');
+        }
+
+        function updateStatus(text) {
+            document.getElementById('status-pill').innerText = text;
+        }
+
+        function showCompleted(reportUrl) {
+            stopConnectingChime();
+            completedReportUrl = reportUrl || "";
+            updateStatus("수업 종료");
+            document.getElementById('error-msg-text').innerHTML = `
+                <strong style="font-weight: 700;">화상 수업이 종료되었습니다. 수고하셨습니다!</strong><br>
+                <span style="color: rgba(255, 255, 255, 0.85); font-size: 12.5px; font-weight: 500; margin-top: 4px; display: inline-block;">세션에 참여해 주셔서 감사합니다.</span>
+            `;
+            document.getElementById('error-btn-text').innerText = "수업 피드백 확인하기";
+            switchState('error-state');
+        }
+
+        function showError(message) {
+            stopConnectingChime();
+            completedReportUrl = "";
+            const displayMsg = message || "이미 완료되었거나 종료된 수업 링크입니다.";
+            document.getElementById('error-msg-text').innerHTML = `
+                <strong style="font-weight: 700;">${displayMsg}</strong><br>
+                <span style="color: rgba(255, 255, 255, 0.8); font-size: 12.5px; font-weight: 500; margin-top: 4px; display: inline-block;">고객센터로 문의해 주세요.</span>
+            `;
+            document.getElementById('error-btn-text').innerText = "홈페이지로 이동하기";
+            switchState('error-state');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlToken = getUrlToken();
+            if (urlToken) {
+                authorizeToken(urlToken, 0);
+            } else {
+                updateStatus("접근 불가");
+                showError("잘못된 접근입니다.<br>안내받은 링크를 통해 접속해 주세요.");
+            }
+        });
+
+        function authorizeToken(token, retryCount = 0) {
+            if (retryCount === 0) {
+                document.getElementById('loading-state').innerText = "수업 정보를 불러오는 중...";
+                switchState('loading-state');
+                updateStatus("수업 로딩중");
+            }
+
+            fetch(`${API_URL}?token=${encodeURIComponent(token)}&t=${Date.now()}`)
+                .then(res => res.json())
+                .then(result => {
+                    const localElapsed = getSavedElapsed(token);
+
+                    if (result && result.allowed === true) {
+                        const durMins = Number(result.classDurationMins) || 10;
+                        const isFreeChat = (result.adminRole === "free_chat");
+                        const targetDurSec = (isFreeChat ? 15 : Math.min(15, durMins)) * 60;
+
+                        if (localElapsed >= targetDurSec) {
+                            if (retryCount < 4) {
+                                document.getElementById('loading-state').innerText = "수업 종료 및 AI 리포트를 준비 중입니다...";
+                                updateStatus("리포트 생성중");
+                                switchState('loading-state');
+                                setTimeout(() => authorizeToken(token, retryCount + 1), 2500);
+                                return;
+                            } else {
+                                showCompleted("");
+                                return;
+                            }
+                        }
+
+                        isUserAllowed = true;
+                        sessionData.studentName = result.studentName || "Student";
+                        sessionData.teacher = result.teacher || "Harin";
+                        sessionData.coachingNotes = result.coachingNotes || "";
+                        sessionData.token = token;
+                        sessionData.phone = result.phone || "";
+                        sessionData.classDurationMins = durMins;
+                        sessionData.elapsedSec = Math.max(Number(result.elapsedSec) || 0, localElapsed);
+                        sessionData.adminRole = result.adminRole || "";
+
+                        const safeTeacher = sessionData.teacher.trim();
+                        document.getElementById("teacher-title").innerText = "Teacher " + safeTeacher;
+                        document.getElementById("ready-msg").innerText = sessionData.studentName + " 회원님, 카메라와 마이크를 준비해주세요.";
+                        document.getElementById("btn-text-content").innerText = (sessionData.elapsedSec > 0) ? "화상 수업 재입장하기" : "화상 수업 입장하기";
+                        updateStatus(sessionData.elapsedSec > 0 ? "재입장 준비" : "입장 준비");
+                        switchState('ready-state');
+                    } else if (result && result.completed) {
+                        const reportUrl = (result && result.reportUrl) ? result.reportUrl : "";
+                        if (!reportUrl && retryCount < 4) {
+                            document.getElementById('loading-state').innerText = "AI 평가 리포트를 생성하고 있습니다...";
+                            updateStatus("리포트 생성중");
+                            switchState('loading-state');
+                            setTimeout(() => authorizeToken(token, retryCount + 1), 3000);
+                            return;
+                        }
+                        showCompleted(reportUrl);
+                    } else {
+                        updateStatus("접근 불가");
+                        showError(result && result.message ? result.message : "");
+                    }
+                })
+                .catch(() => {
+                    updateStatus("통신 오류");
+                    showError("서버 통신 중 오류가 발생했습니다.");
+                });
+        }
+
+        function handleMainAction() {
+            if (!isUserAllowed) return;
+            startConnectingChime();
+            const btn = document.getElementById("action-btn");
+            btn.setAttribute("disabled", "true");
+            updateStatus("수업 로딩중");
+            document.getElementById("btn-text-content").innerText = "화상수업 입장 중...";
+
+            fetch(`${API_URL}?action=get_context&token=${encodeURIComponent(sessionData.token)}&t=${Date.now()}`)
+                .then(res => res.json())
+                .then(result => {
+                    if (result && result.allowed) {
+                        const durMins = Number(result.classDurationMins) || sessionData.classDurationMins || 10;
+                        const elapsedSec = Math.max(Number(result.elapsedSec) || 0, sessionData.elapsedSec || 0, getSavedElapsed(sessionData.token));
+                        const adminRole = result.adminRole || sessionData.adminRole || "";
+                        const roleParam = adminRole ? `&adminRole=${encodeURIComponent(adminRole)}` : "";
+
+                        fetch('./create_room.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                studentName: result.studentName,
+                                context: result.context,
+                                token: sessionData.token,
+                                phone: sessionData.phone || result.phone || "",
+                                clientElapsedSec: elapsedSec,
+                                priorTranscript: getSavedMemory(sessionData.token)
+                            })
+                        })
+                        .then(async res2 => {
+                            const rawText = await res2.text();
+                            try {
+                                const phpResult = JSON.parse(rawText);
+                                if (phpResult.success && phpResult.url) {
+                                    stopConnectingChime();
+                                    const convParam = phpResult.conversation_id ? `&conversationId=${encodeURIComponent(phpResult.conversation_id)}` : "";
+                                    const isVipFlag = /\[VIP_CUSTOM\]|VIP \/ PARTNER CUSTOM OVERRIDE/i.test((result.context || "") + " " + (result.coachingNotes || "")) ? "1" : "0";
+                                    window.location.href = './room.html?roomUrl=' + encodeURIComponent(phpResult.url) + '&name=' + encodeURIComponent(result.studentName) + '&token=' + encodeURIComponent(sessionData.token) + '&duration=' + encodeURIComponent(durMins) + '&elapsed=' + encodeURIComponent(elapsedSec) + roleParam + convParam + '&vip=' + isVipFlag;
+                                } else {
+                                    updateStatus("입장 실패");
+                                    showError("Tavus 에러: " + (phpResult.error || "화상 방 생성에 실패했습니다."));
+                                }
+                            } catch (parseErr) {
+                                updateStatus("서버 오류");
+                                showError("Cafe24 서버 에러: " + rawText.substring(0, 150));
+                            }
+                        })
+                        .catch(err => {
+                            updateStatus("네트워크 오류");
+                            showError("Cafe24 네트워크 통신 실패: " + err.message);
+                        });
+                    } else if (result && result.completed) {
+                        showCompleted(result.reportUrl || "");
+                    } else {
+                        updateStatus("정보 오류");
+                        showError(result && result.message ? result.message : "예약 정보를 확인할 수 없습니다.");
+                    }
+                })
+                .catch(() => {
+                    updateStatus("통신 오류");
+                    showError("구글 서버 통신 중 오류가 발생했습니다.");
+                });
+        }
+
+        window.addEventListener('pagehide', () => {
+            stopConnectingChime();
+        });
+    </script>
+</body>
+</html>
