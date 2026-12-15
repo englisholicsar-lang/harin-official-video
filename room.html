@@ -182,7 +182,8 @@
             }
 
             body.mc-active .control-dock,
-            body.mc-active .speech-bubbles-panel {
+            body.mc-active .speech-bubbles-panel,
+            body.mc-active .wrapup-pill {
                 left: calc((100% - 390px) / 2);
             }
             body.mc-active .class-timer-pill {
@@ -294,6 +295,38 @@
             transition: right 0.25s ease;
         }
 
+        /* GRACEFUL WRAP-UP SMALL PILL BANNER */
+        .wrapup-pill {
+            display: none;
+            position: fixed;
+            top: max(62px, calc(54px + env(safe-area-inset-top)));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9995;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+            pointer-events: none;
+            transition: left 0.25s ease, background-color 0.25s ease;
+        }
+        .wrapup-pill.visible { display: inline-flex; align-items: center; gap: 6px; }
+        .wrapup-pill.goodbye {
+            background: rgba(15, 118, 110, 0.88);
+            border-color: rgba(153, 246, 228, 0.55);
+        }
+
         /* TOGGLEABLE SPEECH BUBBLES (CC) */
         .speech-bubbles-panel {
             display: none;
@@ -372,6 +405,7 @@
         .btn-end { background: rgba(239, 68, 68, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); }
         .btn-end:active { background: rgba(220, 38, 38, 0.95); }
         .btn.off { background: rgba(50, 50, 50, 0.75); opacity: 0.7; }
+        .btn.shielded { opacity: 0.5; cursor: not-allowed; }
 
         #audio-container { position: fixed; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden; }
     </style>
@@ -389,6 +423,7 @@
     </div>
 
     <div class="class-timer-pill" id="class-timer">00:00</div>
+    <div class="wrapup-pill" id="wrapup-pill" role="status" aria-live="polite"></div>
 
     <div class="classroom-shell">
         <div class="video-stage">
@@ -451,6 +486,7 @@
 
         const studentBoxEl = document.getElementById('student-container');
         const canvasRailEl = document.getElementById('magic-canvas-rail');
+        const wrapUpPillEl = document.getElementById('wrapup-pill');
         if (isIOS && studentBoxEl) {
             studentBoxEl.classList.add('ios-warming');
         }
@@ -463,9 +499,15 @@
         const adminRole = (params.get('adminRole') || "").trim();
         const isFreeChat = adminRole === "free_chat";
         const isVip = params.get('vip') === '1' || params.get('isVip') === '1';
-        const vipSoftBufferSec = isVip ? 15 : 0;
+
+        // Universal Graceful Exit: -45s alert + mic shield + 5s soft buffer for ALL students
+        const SOFT_BUFFER_SEC = 5;
         let isTutorSpeaking = false;
-        let vipGraceEndTimer = null;
+        let graceEndTimer = null;
+        let micShieldedForWrapUp = false;
+        let wrapUpSpeechCompleted = false;
+        let wrapUpSpeechStartedAt = 0;
+        let micShieldFailsafeTimer = null;
 
         function stripSpeechTags(str) {
             return String(str || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -473,6 +515,58 @@
 
         function escapeHtml(str) {
             return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function showWrapUpPill(text, isGoodbye = false) {
+            if (!wrapUpPillEl) return;
+            wrapUpPillEl.textContent = text;
+            wrapUpPillEl.classList.add('visible');
+            wrapUpPillEl.classList.toggle('goodbye', Boolean(isGoodbye));
+        }
+
+        function hideWrapUpPill() {
+            if (!wrapUpPillEl) return;
+            wrapUpPillEl.classList.remove('visible', 'goodbye');
+            wrapUpPillEl.textContent = "";
+        }
+
+        function activateMicShield() {
+            if (micShieldedForWrapUp || !callObject || isEndingCall) return;
+            micShieldedForWrapUp = true;
+            wrapUpSpeechStartedAt = Date.now();
+            try {
+                if (callObject.localAudio()) {
+                    callObject.setLocalAudio(false);
+                }
+            } catch (e) {}
+            btnMic.classList.add('shielded');
+            showWrapUpPill("✨ 선생님이 오늘 수업을 정리하고 있어요...", false);
+
+            if (micShieldFailsafeTimer) clearTimeout(micShieldFailsafeTimer);
+            micShieldFailsafeTimer = setTimeout(() => {
+                releaseMicShield(true);
+            }, 38000);
+        }
+
+        function releaseMicShield(markDone = true) {
+            if (micShieldFailsafeTimer) {
+                clearTimeout(micShieldFailsafeTimer);
+                micShieldFailsafeTimer = null;
+            }
+            if (!micShieldedForWrapUp) return;
+            micShieldedForWrapUp = false;
+            btnMic.classList.remove('shielded');
+
+            if (callObject && !isEndingCall && !btnMic.classList.contains('off')) {
+                try { callObject.setLocalAudio(true); } catch (e) {}
+            }
+
+            if (markDone) {
+                wrapUpSpeechCompleted = true;
+                showWrapUpPill("👋 선생님께 마지막 인사를 나눠주세요!", true);
+            } else {
+                hideWrapUpPill();
+            }
         }
 
         function fitStudentVideo() {
@@ -588,7 +682,9 @@
             ? 15
             : ((!isNaN(rawDurationMins) && rawDurationMins > 0) ? Math.min(15, rawDurationMins) : 10);
         const classDurationSec = classDurationMins * 60;
-        const wrapUpCueSec = Math.max(20, classDurationSec - 35);
+        const effectiveBufferSec = (classDurationSec >= 900) ? 0 : SOFT_BUFFER_SEC;
+        const wrapUpLeadSec = (classDurationSec >= 900) ? 50 : 45;
+        const wrapUpCueSec = Math.max(20, classDurationSec - wrapUpLeadSec);
 
         const timerEl = document.getElementById('class-timer');
         const bubblesPanel = document.getElementById('speech-bubbles-panel');
@@ -638,9 +734,18 @@
         function sendWrapUpAlertToTavus() {
             if (wrapUpCueSent || !callObject || !conversationId) return;
             wrapUpCueSent = true;
-            const wrapUpContext = isVip
-                ? `[SYSTEM TIME ALERT: About 30 seconds remain in this ${classDurationMins}-minute VIP demo. On your very next reply, gracefully wrap up: 1) Give a brief, warm closing remark thanking them for joining the live demo. 2) Offer a relaxed, natural goodbye and NEVER mention a next scheduled class. 3) Immediately execute your class-evaluation tool with all required fields before the session closes.]`
-                : `[SYSTEM TIME ALERT: About 30 seconds remain in this ${classDurationMins}-minute class. On your very next reply, gracefully wrap up: 1) Briefly recap one key grammar point or tip you worked on together and give a warm compliment. 2) Offer a relaxed, natural goodbye mentioning the next scheduled class day. 3) Immediately execute your class-evaluation tool with all required fields before the session closes.]`;
+            const closingRule = isVip
+                ? `3) Offer a warm, relaxed goodbye thanking them for trying today's session (NEVER mention a next scheduled class).`
+                : `3) Offer a warm, relaxed goodbye mentioning their actual next scheduled class day from Background (or "See you next time!" if none is listed).`;
+
+            const wrapUpContext =
+                `[SYSTEM TIME ALERT — ${wrapUpLeadSec} SECONDS REMAINING: Do NOT rush, panic, or give a quick goodbye. ` +
+                `You have a comfortable ${wrapUpLeadSec} seconds to fill the rest of class cleanly. ` +
+                `On your very next turn, deliver ONE calm, unhurried closing review of about 65–75 spoken words (~25–30 seconds): ` +
+                `1) Warmly recap what you talked about today in 1 natural sentence. ` +
+                `2) Highlight 1 specific strength they showed today and 1 gentle, encouraging expression or habit to keep practicing. ` +
+                `${closingRule} ` +
+                `4) Finish speaking your full goodbye FIRST, then execute your class-evaluation tool with all required fields before the session closes.]`;
 
             try {
                 callObject.sendAppMessage({
@@ -674,22 +779,16 @@
                     }).catch(() => {});
                 }
 
-                if (!isEndingCall) {
-                    if (!isFreeChat && !wrapUpCueSent && totalElapsed >= wrapUpCueSec) {
+                if (!isEndingCall && !isFreeChat) {
+                    if (!wrapUpCueSent && totalElapsed >= wrapUpCueSec) {
                         sendWrapUpAlertToTavus();
                     }
-                    if (!isVip) {
-                        if (totalElapsed >= classDurationSec) {
+                    if (totalElapsed >= classDurationSec + effectiveBufferSec) {
+                        finishAndRedirect(false, true, "TIME_UP");
+                    } else if (totalElapsed >= classDurationSec && !isTutorSpeaking && !graceEndTimer) {
+                        graceEndTimer = setTimeout(() => {
                             finishAndRedirect(false, true, "TIME_UP");
-                        }
-                    } else {
-                        if (totalElapsed >= classDurationSec + vipSoftBufferSec) {
-                            finishAndRedirect(false, true, "TIME_UP");
-                        } else if (totalElapsed >= classDurationSec && !isTutorSpeaking && !vipGraceEndTimer) {
-                            vipGraceEndTimer = setTimeout(() => {
-                                finishAndRedirect(false, true, "TIME_UP");
-                            }, 1500);
-                        }
+                        }, 1200);
                     }
                 }
             };
@@ -814,11 +913,18 @@
                 setTimeout(fitStudentVideo, 200);
 
                 const inputEl = document.getElementById("mc-text-input");
-                document.getElementById("mc-submit").addEventListener("click", () => {
+                const submitInput = () => {
                     const val = inputEl.value.trim();
                     if (!val) return;
                     sendCanvasReplyToTutor(`My typed answer is: ${val}`);
                     clearCanvasCard();
+                };
+                document.getElementById("mc-submit").addEventListener("click", submitInput);
+                inputEl.addEventListener("keydown", (ev) => {
+                    if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        submitInput();
+                    }
                 });
                 document.getElementById("mc-skip").addEventListener("click", () => {
                     sendCanvasReplyToTutor("I'd like to skip this input.");
@@ -993,15 +1099,26 @@
                     return;
                 }
 
-                // 2. Speaking state & VIP grace end
-                if (eventType.includes('started_speaking')) isTutorSpeaking = true;
+                // 2. Speaking state, Zero-Interruption Shield & +5s Soft Buffer
+                if (eventType.includes('started_speaking')) {
+                    isTutorSpeaking = true;
+                    if (!isFreeChat && wrapUpCueSent && !wrapUpSpeechCompleted && !micShieldedForWrapUp) {
+                        activateMicShield();
+                    }
+                }
                 if (eventType.includes('stopped_speaking') || eventType.includes('turn_end')) {
                     isTutorSpeaking = false;
                     finalizeTurn();
-                    if (isVip && !isEndingCall && instructorJoinedAt) {
+
+                    if (micShieldedForWrapUp) {
+                        const spokeMs = Date.now() - wrapUpSpeechStartedAt;
+                        releaseMicShield(spokeMs >= 4000);
+                    }
+
+                    if (!isFreeChat && !isEndingCall && instructorJoinedAt) {
                         const legElapsed = Math.max(0, Math.floor((Date.now() - instructorJoinedAt) / 1000));
-                        if ((initialElapsedSec + legElapsed) >= classDurationSec && !vipGraceEndTimer) {
-                            vipGraceEndTimer = setTimeout(() => finishAndRedirect(false, true, "TIME_UP"), 1500);
+                        if ((initialElapsedSec + legElapsed) >= classDurationSec && !graceEndTimer) {
+                            graceEndTimer = setTimeout(() => finishAndRedirect(false, true, "TIME_UP"), 1000);
                         }
                     }
                     return;
@@ -1119,7 +1236,7 @@
         
         const btnMic = document.getElementById('btn-mic');
         btnMic.addEventListener('click', () => {
-            if (!callObject) return;
+            if (!callObject || micShieldedForWrapUp) return;
             const localAudio = callObject.localAudio();
             callObject.setLocalAudio(!localAudio);
             btnMic.classList.toggle('off', localAudio);
@@ -1187,7 +1304,10 @@
         async function finishAndRedirect(isManualEnd = false, isTimeUp = false, disconnectReason = "") {
             if (isEndingCall) return;
             isEndingCall = true;
-            if (vipGraceEndTimer) { clearTimeout(vipGraceEndTimer); vipGraceEndTimer = null; }
+            if (graceEndTimer) { clearTimeout(graceEndTimer); graceEndTimer = null; }
+            if (micShieldFailsafeTimer) { clearTimeout(micShieldFailsafeTimer); micShieldFailsafeTimer = null; }
+            micShieldedForWrapUp = false;
+            hideWrapUpPill();
             releaseWakeLock();
             finalizeTurn();
             clearCanvasCard();
