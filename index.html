@@ -484,60 +484,46 @@
             updateStatus("수업 로딩중");
             document.getElementById("btn-text-content").innerText = "화상수업 입장 중...";
 
-            fetch(`${API_URL}?action=get_context&token=${encodeURIComponent(sessionData.token)}&t=${Date.now()}`)
-                .then(res => res.json())
-                .then(result => {
-                    if (result && result.allowed) {
-                        const durMins = Number(result.classDurationMins) || sessionData.classDurationMins || 10;
-                        const elapsedSec = Math.max(Number(result.elapsedSec) || 0, sessionData.elapsedSec || 0, getSavedElapsed(sessionData.token));
-                        const adminRole = result.adminRole || sessionData.adminRole || "";
-                        const roleParam = adminRole ? `&adminRole=${encodeURIComponent(adminRole)}` : "";
+            const elapsedSec = Math.max(sessionData.elapsedSec || 0, getSavedElapsed(sessionData.token));
 
-                        fetch('./create_room.php', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                studentName: result.studentName,
-                                context: result.context,
-                                token: sessionData.token,
-                                phone: sessionData.phone || result.phone || "",
-                                clientElapsedSec: elapsedSec,
-                                priorTranscript: getSavedMemory(sessionData.token)
-                            })
-                        })
-                        .then(async res2 => {
-                            const rawText = await res2.text();
-                            try {
-                                const phpResult = JSON.parse(rawText);
-                                if (phpResult.success && phpResult.url) {
-                                    stopConnectingChime();
-                                    const convParam = phpResult.conversation_id ? `&conversationId=${encodeURIComponent(phpResult.conversation_id)}` : "";
-                                    const isVipFlag = /\[VIP_CUSTOM\]|VIP \/ PARTNER CUSTOM OVERRIDE/i.test((result.context || "") + " " + (result.coachingNotes || "")) ? "1" : "0";
-                                    window.location.href = './room.html?roomUrl=' + encodeURIComponent(phpResult.url) + '&name=' + encodeURIComponent(result.studentName) + '&token=' + encodeURIComponent(sessionData.token) + '&duration=' + encodeURIComponent(durMins) + '&elapsed=' + encodeURIComponent(elapsedSec) + roleParam + convParam + '&vip=' + isVipFlag;
-                                } else {
-                                    updateStatus("입장 실패");
-                                    showError("Tavus 에러: " + (phpResult.error || "화상 방 생성에 실패했습니다."));
-                                }
-                            } catch (parseErr) {
-                                updateStatus("서버 오류");
-                                showError("Cafe24 서버 에러: " + rawText.substring(0, 150));
-                            }
-                        })
-                        .catch(err => {
-                            updateStatus("네트워크 오류");
-                            showError("Cafe24 네트워크 통신 실패: " + err.message);
-                        });
-                    } else if (result && result.completed) {
-                        showCompleted(result.reportUrl || "");
-                    } else {
-                        updateStatus("정보 오류");
-                        showError(result && result.message ? result.message : "예약 정보를 확인할 수 없습니다.");
-                    }
+            fetch('./create_room.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    studentName: sessionData.studentName,
+                    token: sessionData.token,
+                    phone: sessionData.phone || "",
+                    clientElapsedSec: elapsedSec,
+                    priorTranscript: getSavedMemory(sessionData.token)
                 })
-                .catch(() => {
-                    updateStatus("통신 오류");
-                    showError("구글 서버 통신 중 오류가 발생했습니다.");
-                });
+            })
+            .then(async res2 => {
+                const rawText = await res2.text();
+                try {
+                    const phpResult = JSON.parse(rawText);
+                    if (phpResult.success && phpResult.url) {
+                        stopConnectingChime();
+                        const durMins = Number(phpResult.duration) || sessionData.classDurationMins || 10;
+                        const finalElapsed = Math.max(Number(phpResult.elapsed) || 0, elapsedSec);
+                        const adminRole = phpResult.adminRole || sessionData.adminRole || "";
+                        const roleParam = adminRole ? `&adminRole=${encodeURIComponent(adminRole)}` : "";
+                        const convParam = phpResult.conversation_id ? `&conversationId=${encodeURIComponent(phpResult.conversation_id)}` : "";
+                        const isVipFlag = phpResult.isVip || "0";
+                        const sName = phpResult.studentName || sessionData.studentName || "Student";
+                        window.location.href = './room.html?roomUrl=' + encodeURIComponent(phpResult.url) + '&name=' + encodeURIComponent(sName) + '&token=' + encodeURIComponent(sessionData.token) + '&duration=' + encodeURIComponent(durMins) + '&elapsed=' + encodeURIComponent(finalElapsed) + roleParam + convParam + '&vip=' + isVipFlag;
+                    } else {
+                        updateStatus("입장 실패");
+                        showError("Tavus 에러: " + (phpResult.error || "화상 방 생성에 실패했습니다."));
+                    }
+                } catch (parseErr) {
+                    updateStatus("서버 오류");
+                    showError("Cafe24 서버 에러: " + rawText.substring(0, 150));
+                }
+            })
+            .catch(err => {
+                updateStatus("네트워크 오류");
+                showError("Cafe24 네트워크 통신 실패: " + err.message);
+            });
         }
 
         window.addEventListener('pagehide', () => {
