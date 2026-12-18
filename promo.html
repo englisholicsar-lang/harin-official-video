@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Englisholic - 김하린 내신특강 1:1 화상영어 무료 체험</title>
+
+    <meta property="og:title" content="Englisholic - 김하린 내신특강 1:1 화상영어 무료 체험">
+    <meta property="og:description" content="듣고, 말하고, 쓰는 라이브 학습카드(문법 노트·퀴즈·서술형 영작)! 24시간 예약 없이 5분 무료 체험 후 상세 리포트를 받아보세요.">
+    <meta property="og:image" content="https://englisholicvella.mycafe24.com/harin-official-video/harin.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+    <style>
+        :root {
+            --bg-warm: #dfd2bc;
+            --text-white: #ffffff;
+            --glass-bg: linear-gradient(135deg, rgba(68, 72, 78, 0.58), rgba(46, 50, 56, 0.68));
+            --glass-border: 1px solid rgba(255, 255, 255, 0.16);
+            --glass-shadow: 0 18px 40px rgba(24, 20, 14, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            --inner-glass: rgba(255, 255, 255, 0.14);
+            --inner-border: rgba(255, 255, 255, 0.18);
+            --btn-olive: #326a5e;
+            --btn-olive-hover: #3b7a6c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background-color: var(--bg-warm);
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        input, button {
+            font-family: inherit;
+        }
+
+        .video-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 72%;
+            height: 100vh;
+            z-index: 1;
+            background-image: url('./harin.png');
+            background-size: cover;
+            background-position: center 20%;
+        }
+
+        .instructor-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .video-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 48%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(223, 210, 188, 0) 0%, rgba(223, 210, 188, 0.68) 56%, var(--bg-warm) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .top-right-hud {
+            position: fixed;
+            top: 22px;
+            right: 26px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-bar {
+            background: rgba(50, 106, 94, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            box-shadow: 0 4px 14px rgba(24, 20, 14, 0.18);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 384px;
+            margin-right: 6.5%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(115%);
+            -webkit-backdrop-filter: blur(24px) saturate(115%);
+            border: var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .teacher-header {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+        }
+
+        .logo-crop {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .logo-white {
+            height: 49px;
+            width: auto;
+            max-width: none;
+            margin-left: -3.5px;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .partner-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #d8efe9;
+            letter-spacing: -0.2px;
+        }
+
+        .title {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: var(--text-white);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .bottom-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-box {
+            width: 100%;
+            background: var(--inner-glass);
+            border: 1px solid var(--inner-border);
+            border-radius: 12px;
+            padding: 14px 13px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: -0.25px;
+            color: var(--text-white);
+            line-height: 1.5;
+            word-break: keep-all;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-sub {
+            font-size: 12px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: var(--btn-olive);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(18, 36, 32, 0.28);
+            transition: background-color 0.2s ease, transform 0.12s ease;
+        }
+
+        .action-btn:hover { background-color: var(--btn-olive-hover); transform: translateY(-1px); }
+        .action-btn:active { transform: scale(0.98); }
+
+        .reassurance {
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.78);
+            letter-spacing: -0.2px;
+        }
+
+        /* TRIAL GATE MODAL */
+        .tg-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999; padding: 16px;
+        }
+        .tg-card {
+            background: #fff; width: 100%; max-width: 390px; border-radius: 16px;
+            padding: 26px 22px; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+            color: #111; max-height: 92vh; overflow-y: auto;
+        }
+        .tg-close {
+            position: absolute; top: 14px; right: 16px; background: none; border: none;
+            font-size: 20px; color: #888; cursor: pointer;
+        }
+        .tg-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #111; }
+        .tg-sub { margin: 0 0 16px; font-size: 13px; color: #555; line-height: 1.45; }
+
+        .tg-field { margin-bottom: 12px; text-align: left; }
+        .tg-field label { display: block; font-size: 12.5px; font-weight: 600; color: #333; margin-bottom: 4px; }
+        .tg-field input {
+            width: 100%; padding: 10px 12px; font-size: 14.5px;
+            border: 1px solid #ccc; border-radius: 8px; outline: none; color: #111;
+        }
+        .tg-field input:focus { border-color: #326a5e; }
+        .tg-row { display: flex; gap: 8px; }
+        .tg-row input { flex: 1; }
+        .tg-send-btn {
+            padding: 0 14px; background: #222; color: #fff; border: none;
+            border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        }
+        .tg-send-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+        .tg-msg { font-size: 12.5px; margin: 0 0 12px; font-weight: 500; line-height: 1.4; }
+        .tg-error { color: #d93025; }
+        .tg-ok { color: #1e7e34; }
+        .tg-btn {
+            width: 100%; padding: 13px; background: #326a5e; color: #fff; border: none;
+            border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer;
+        }
+        .tg-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                align-items: flex-end;
+                padding: 72px 16px max(24px, calc(16px + env(safe-area-inset-bottom))) 16px;
+            }
+            .video-section { width: 100%; height: 100vh; height: 100dvh; }
+            .video-section::after {
+                width: 100%;
+                height: 48%;
+                top: auto;
+                bottom: 0;
+                background: linear-gradient(to top, rgba(28, 25, 21, 0.56) 10%, transparent 100%);
+            }
+            .top-right-hud { top: 16px; right: 16px; }
+            .status-bar { padding: 7px 14px; font-size: 12px; }
+            .main-container { width: 100%; max-width: 374px; margin-right: 0; padding: 22px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-right-hud">
+        <div class="status-bar">24시간 1:1 내신특강 무료 체험</div>
+    </div>
+
+    <section class="video-section">
+        <video id="teacherImg" class="instructor-video" autoplay loop muted playsinline poster="./harin.png" onerror="this.style.display='none'">
+            <source src="./harin_idle.mp4" type="video/mp4" onerror="document.getElementById('teacherImg').style.display='none'">
+        </video>
+    </section>
+
+    <main class="main-container">
+        <div class="teacher-header">
+            <div class="logo-crop">
+                <img src="./logo.png" alt="Englisholic" class="logo-white">
+            </div>
+            <div class="header-text">
+                <span class="partner-tag">2001년 설립 · 1:1 AI 내신특강 화상영어</span>
+                <h1 class="title" id="heroTeacherName">Teacher Harin (김하린)</h1>
+            </div>
+        </div>
+
+        <div class="bottom-group">
+            <div class="info-box">
+                <div>듣고·말하고·쓰는 라이브 학습카드 1:1 무료 체험</div>
+                <div class="info-sub">실시간 문법 노트·퀴즈·서술형 영작까지 한 번에!<br>5분 실시간 화상 체험 후 5개 영역 상세 리포트를 보내드립니다.</div>
+            </div>
+            <button id="cta-btn" class="action-btn" onclick="openTrialGate()">
+                <span>김하린 선생님 5분 무료 체험 시작하기</span>
+            </button>
+            <div class="reassurance">문자 인증 후 즉시 입장 · 24시간 언제든 체험 가능</div>
+        </div>
+    </main>
+
+    <!-- VIDEO-ONLY TRIAL GATE MODAL (24/7, NO CURFEW) -->
+    <div id="trialGateModal" class="tg-overlay" style="display:none;">
+        <div class="tg-card">
+            <button class="tg-close" onclick="closeTrialGate()">✕</button>
+            <h3 class="tg-title" id="tgModalTitle">🎥 김하린 선생님 5분 내신특강 체험</h3>
+            <p class="tg-sub">영어 이름과 연락처를 입력하시면 24시간 예약 없이 바로 김하린 선생님과 5분 화상 체험이 시작됩니다.</p>
+
+            <form id="trialGateForm" onsubmit="verifyAndLaunchTrial(event)">
+                <div class="tg-field">
+                    <label for="tgEngName">영어 이름 (English Name)</label>
+                    <input type="text" id="tgEngName" placeholder="예: Brandon, Mina" required>
+                </div>
+
+                <div class="tg-field">
+                    <label for="tgReferrer">추천인 (소개해주신 회원 이름 · 선택)</label>
+                    <input type="text" id="tgReferrer" placeholder="예: 김민준 (없으면 비워두세요)">
+                </div>
+
+                <div class="tg-field">
+                    <label for="tgPhone">휴대폰 번호</label>
+                    <div class="tg-row">
+                        <input type="tel" id="tgPhone" placeholder="010-0000-0000" required>
+                        <button type="button" id="tgSendBtn" class="tg-send-btn" onclick="sendTrialSmsCode()">인증번호 받기</button>
+                    </div>
+                </div>
+
+                <div class="tg-field" id="tgCodeWrap" style="display:none;">
+                    <label for="tgCode">문자 인증번호 (4자리)</label>
+                    <input type="text" id="tgCode" inputmode="numeric" maxlength="4" placeholder="문자로 받은 숫자 4자리 입력">
+                </div>
+
+                <p id="tgMsg" class="tg-msg" style="display:none;"></p>
+
+                <button type="submit" id="tgSubmitBtn" class="tg-btn" style="display:none;">5분 내신특강 바로 시작하기</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const TEACHER_NAME = "Harin";
+        const TRIAL_MODE   = "video";
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxS0K8CzwdC8lr3hGGz_1NmGhX7cJSJFQeisYf-VjWBDYmVdy65wLNgQj_-oA_3GFDa/exec";
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const vid = document.getElementById('teacherImg');
+            if (vid) { vid.play().catch(() => {}); }
+        });
+
+        function openTrialGate() {
+            document.getElementById("trialGateModal").style.display = "flex";
+            showTrialMsg("", false);
+        }
+
+        function closeTrialGate() {
+            document.getElementById("trialGateModal").style.display = "none";
+        }
+
+        function showTrialMsg(text, isOk) {
+            const el = document.getElementById("tgMsg");
+            if (!text) { el.style.display = "none"; return; }
+            el.textContent = text;
+            el.className = "tg-msg " + (isOk ? "tg-ok" : "tg-error");
+            el.style.display = "block";
+        }
+
+        async function sendTrialSmsCode() {
+            const engName  = document.getElementById("tgEngName").value.trim();
+            const referrer = document.getElementById("tgReferrer").value.trim();
+            const phone    = document.getElementById("tgPhone").value.trim();
+            const sendBtn  = document.getElementById("tgSendBtn");
+
+            if (!engName || !/[a-zA-Z]/.test(engName)) {
+                showTrialMsg("강사님이 부를 수 있도록 영어 이름을 입력해 주세요. (예: Brandon)", false);
+                return;
+            }
+            if (phone.replace(/[^0-9]/g, "").length < 9) {
+                showTrialMsg("올바른 휴대폰 번호를 입력해 주세요.", false);
+                return;
+            }
+
+            showTrialMsg("", false);
+            sendBtn.disabled = true;
+            sendBtn.textContent = "발송 중...";
+
+            try {
+                const res = await fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "trial_send_code",
+                        teacher: TEACHER_NAME,
+                        engName: engName,
+                        referrer: referrer,
+                        phone: phone,
+                        mode: TRIAL_MODE
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status === "success") {
+                    document.getElementById("tgCodeWrap").style.display = "block";
+                    document.getElementById("tgSubmitBtn").style.display = "block";
+                    document.getElementById("tgCode").required = true;
+                    document.getElementById("tgCode").focus();
+                    showTrialMsg("인증번호 4자리가 문자로 발송되었습니다. (5분 유효)", true);
+                    sendBtn.textContent = "재발송";
+                    setTimeout(() => { sendBtn.disabled = false; }, 15000);
+                } else {
+                    showTrialMsg(data.message || "인증번호 발송에 실패했습니다.", false);
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = "인증번호 받기";
+                }
+            } catch (err) {
+                showTrialMsg("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", false);
+                sendBtn.disabled = false;
+                sendBtn.textContent = "인증번호 받기";
+            }
+        }
+
+        async function verifyAndLaunchTrial(e) {
+            e.preventDefault();
+            const engName  = document.getElementById("tgEngName").value.trim();
+            const referrer = document.getElementById("tgReferrer").value.trim();
+            const phone    = document.getElementById("tgPhone").value.trim();
+            const code     = document.getElementById("tgCode").value.trim();
+            const btn      = document.getElementById("tgSubmitBtn");
+
+            if (code.length !== 4) {
+                showTrialMsg("인증번호 4자리를 입력해 주세요.", false);
+                return;
+            }
+
+            showTrialMsg("", false);
+            btn.disabled = true;
+            btn.textContent = "입장 준비 중...";
+
+            try {
+                const res = await fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "trial_verify_and_launch",
+                        teacher: TEACHER_NAME,
+                        engName: engName,
+                        referrer: referrer,
+                        phone: phone,
+                        code: code,
+                        mode: TRIAL_MODE
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status === "success" && data.roomUrl) {
+                    window.location.href = data.roomUrl;
+                } else {
+                    showTrialMsg(data.message || "인증에 실패했습니다. 다시 확인해 주세요.", false);
+                    btn.disabled = false;
+                    btn.textContent = "5분 내신특강 바로 시작하기";
+                }
+            } catch (err) {
+                showTrialMsg("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", false);
+                btn.disabled = false;
+                btn.textContent = "5분 내신특강 바로 시작하기";
+            }
+        }
+    </script>
+</body>
+</html>
